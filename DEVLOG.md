@@ -1,0 +1,31 @@
+# Development notes
+
+This file records implementation details. `BUILD_LOG.md` is the separate six-day record requested by the brief.
+
+## 2026-12-15
+
+Read the eight-page brief and the submission-form screenshot. The form adds `DEVLOG.md` to the required root files, so both logs are included. The user confirmed receipt on 15 December. The brief's release-plus-six-days rule gives 21 December at 11:59 PM IST; an explicit form closing time should take precedence if different.
+
+Created an isolated `meterline` folder; the existing workspace projects were left alone. Built the workload editor, deterministic engine, intake endpoint, report persistence, public reports, generated OG image, and transactional email integration. Split the UI into named components and formatted the code for review.
+
+The first automated pass ran 32 tests successfully. Type checking caught an incorrect form ref type; the editor scroll target was changed to `HTMLFormElement`. Lint found Next's internal-link rule and the browser-draft hydration effect. Internal navigation uses `Link`; the one deliberate post-hydration restoration has a narrowly documented lint exception.
+
+Pricing was checked on the official provider pages on the date above. DeepSeek publishes two distinct model families, so there is no invented third model to satisfy the brief literally. Cache-prefix minimums and supported context bounds are conservative application assumptions, separated from token prices.
+
+Browser checks caught a locale-dependent hydration failure in public report volumes: the server rendered `2,00,000` while the browser expected `200,000`. Explicit `en-US` number formatting fixes it. Low-contrast helper text was darkened, and a corrupted arrow in the shared-page CTA was replaced with an SVG icon. These were actual integration findings, not invented retrospective examples.
+
+Final local checks: lint and TypeScript pass, the production build succeeds, and all 37 unit/integration tests pass. All four Chromium browser tests pass in both development and production mode. The editor and results have no Axe violations in the tested WCAG A/AA rules. A dependency audit of production packages reports zero known vulnerabilities at the time of this check. Three real screenshots are in `docs/screenshots/`.
+
+No paid API call has been made. No real email has been sent; provider delivery is mocked in the automated tests. OpenAI, Resend, a production database, the public repository, and the live deployment still need configuration. A real, silent browser walkthrough was recorded to `docs/demo/meterline-demo.webm`; it visibly includes the unconfigured-AI fallback rather than a fake extraction result.
+
+## Deployment verification — complete with real measurements
+
+- Production URL: pending.
+- Public repository URL: pending; the user will supply the destination.
+- Successful real intake: pending API credentials.
+- Successful transactional email to an address owned by the candidate: pending verified sender and credentials.
+- Postgres smoke test: pending database.
+- Mobile Lighthouse on deployed URL: pending; do not substitute localhost scores.
+- Public demo video link: pending; local recording is available in `docs/demo/`.
+
+Do not label the project submission-ready while these items or the real customer conversations are missing.
