@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm ci` first, then `npm test`. The unit suite contains 40 tests across seven files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
+Run `npm ci` first, then `npm test`. The unit suite contains 41 tests across seven files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
 
 `tests/usage-import.test.ts` checks that imported monthly token totals become the intended per-request averages and that unsupported models or invalid averages are rejected.
 
@@ -33,7 +33,7 @@ Run `npm ci` first, then `npm test`. The unit suite contains 40 tests across sev
 7. Lead capture requires consent, valid email, and a real UUID shape.
 8. Description length is bounded before a provider call.
 
-## `tests/intake.test.ts` — 5 tests
+## `tests/intake.test.ts` — 6 tests
 
 1. Structured output passes validation; provider payload uses strict schema, no storage, and a fixed output cap.
 2. Truncation, refusal, malformed JSON, and schema-invalid output fail safely.

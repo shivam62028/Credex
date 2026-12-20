@@ -16,7 +16,7 @@ Meterline is the fictional company in the Credex assignment. The UI does not pre
 
 **Demo video:** [download the walkthrough recording](https://raw.githubusercontent.com/shivam62028/Credex/main/docs/demo/meterline-demo.webm). It shows workload editing, the manual fallback, results, sharing, and the generated social card.
 
-Live AI extraction and transactional email require production provider credentials. See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining assignment requirements.
+Live AI extraction and transactional email require production provider credentials. For a free-tier AI option, create a key in Google AI Studio and set `GEMINI_API_KEY` in Vercel Production. When present, it is used before OpenAI. Free-tier availability and limits depend on the Google project. See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining assignment requirements.
 
 ## Run locally
 
@@ -40,6 +40,7 @@ With no API keys, the manual calculator, report breakdown, JSON download, and lo
 | ----------------------- | -------------------------------------------------------------------------------------------------- |
 | `DATABASE_URL`          | Pooled Postgres connection string. Required for a public/serverless deployment.                    |
 | `OPENAI_API_KEY`        | Server-only key for the required AI intake. Leave empty to turn AI off.                            |
+| `GEMINI_API_KEY`        | Server-only Google AI Studio key. Selected before OpenAI when present.                             |
 | `AI_DAILY_CALL_LIMIT`   | Optional lower cap. Hard ceiling is 450 calls/day, reserving $0.01 each.                           |
 | `RESEND_API_KEY`        | Server-only transactional email key.                                                               |
 | `EMAIL_FROM`            | Sender on a domain you verified in Resend.                                                         |
@@ -55,7 +56,7 @@ No variable uses the `NEXT_PUBLIC_` prefix. Do not commit `.env.local`. Use a de
 1. Push this folder to the public GitHub repository. `package.json` and the assignment Markdown files belong at the repository root.
 2. In Vercel, import the GitHub repository. Select the **Next.js** preset and leave the root directory as **./**. The production branch is `main`.
 3. Create a Neon or Supabase database and add its pooled connection string as `DATABASE_URL` in Vercel's **Production** environment. Tables are created on the first backend request, so the role needs permission to create them.
-4. Add `OPENAI_API_KEY`, `RESEND_API_KEY`, and `EMAIL_FROM` in that same environment. Use a sender verified in Resend. Vercel's system environment variables supply the stable production domain. Set `APP_URL` only if you need to override it, or if those variables are disabled. Leave `ALLOW_LOCAL_DB` unset.
+4. Add `GEMINI_API_KEY` or `OPENAI_API_KEY`, plus `RESEND_API_KEY` and `EMAIL_FROM` in that same environment. Use a sender verified in Resend for public email delivery. Vercel's system environment variables supply the stable production domain. Set `APP_URL` only if you need to override it, or if those variables are disabled. Leave `ALLOW_LOCAL_DB` unset.
 5. Deploy and open the stable production URL in an incognito window. Check manual input, real AI extraction, the public report and its preview image, and email delivery to an address you own.
 6. Run mobile Lighthouse against the actual deployed URL. Required minimums: performance 85, accessibility 90, best practices 90. Record real scores in `DEVLOG.md`.
 

@@ -5,7 +5,54 @@ export const INTAKE_PROMPT = `You extract LLM workloads into the supplied JSON s
 export function intakeJsonSchema() {
   return z.toJSONSchema(intakeOutputSchema, { target: 'draft-7' });
 }
+export async function extractWithGemini(description: string) {
+  const response = await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+    {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': process.env.GEMINI_API_KEY!,
+        'Content-Type': 'application/json',
+      },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [
+            { text: `${INTAKE_PROMPT} Return only a JSON object with keys lines and notes.` },
+          ],
+        },
+        contents: [{ role: 'user', parts: [{ text: description }] }],
+        generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2400 },
+      }),
+    },
+  );
+  if (!response.ok) {
+    const failure = (await response.json().catch(() => null)) as {
+      error?: { status?: string };
+    } | null;
+    console.error('Gemini rejected intake', {
+      status: response.status,
+      code: failure?.error?.status,
+    });
+    throw new Error('Intake provider rejected request');
+  }
+  const data = (await response.json()) as {
+    candidates?: { content?: { parts?: { text?: string }[] } }[];
+  };
+  const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('');
+  if (!text) throw new Error('No structured intake output');
+  return validateIntake(text);
+}
+function validateIntake(text: string) {
+  const parsed = intakeOutputSchema.parse(JSON.parse(text));
+  if (new Set(parsed.lines.map((l) => l.id)).size !== parsed.lines.length)
+    throw new Error('Duplicate intake IDs');
+  if (parsed.lines.some((l) => !MODELS.some((m) => m.id === l.modelId)))
+    throw new Error('Unsupported model');
+  return parsed;
+}
 export async function extractWorkloads(description: string) {
+  if (process.env.GEMINI_API_KEY) return extractWithGemini(description);
   const response = await fetch('https://api.openai.com/v1/responses', {
     method: 'POST',
     headers: {
@@ -51,13 +98,7 @@ export async function extractWorkloads(description: string) {
     ?.flatMap((o) => o.content ?? [])
     .find((c) => c.type === 'output_text')?.text;
   if (!text) throw new Error('No structured intake output');
-  const parsed = intakeOutputSchema.parse(JSON.parse(text));
-  if (new Set(parsed.lines.map((l) => l.id)).size !== parsed.lines.length)
-    throw new Error('Duplicate intake IDs');
-  // A valid enum is not enough: defend against catalogue drift.
-  if (parsed.lines.some((l) => !MODELS.some((m) => m.id === l.modelId)))
-    throw new Error('Unsupported model');
-  return parsed;
+  return validateIntake(text);
 }
 export function dailyCallLimit() {
   const configured = Number(process.env.AI_DAILY_CALL_LIMIT ?? 450);

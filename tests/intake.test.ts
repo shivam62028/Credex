@@ -8,6 +8,27 @@ import {
 import { exampleLines } from '../src/lib/schema';
 afterEach(() => vi.unstubAllEnvs());
 describe('AI boundary and cost controls', () => {
+  it('uses Gemini when a free-tier key is configured and validates its JSON', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'test-only');
+    const fetchMock = vi.fn().mockResolvedValue(
+      Response.json({
+        candidates: [
+          {
+            content: {
+              parts: [
+                { text: JSON.stringify({ lines: [exampleLines()[0]], notes: 'Review input.' }) },
+              ],
+            },
+          },
+        ],
+      }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const result = await extractWorkloads('A sufficiently detailed workload description');
+    expect(result.lines[0].modelId).toBe('gpt-6.3-astra');
+    expect(fetchMock.mock.calls[0][0]).toContain('gemini-3.5-flash-lite');
+    expect(fetchMock.mock.calls[0][1].headers['x-goog-api-key']).toBe('test-only');
+  });
   it('accepts structured output only after schema validation', async () => {
     vi.stubGlobal(
       'fetch',

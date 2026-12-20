@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 export async function POST(request: Request) {
   try {
     const { description } = intakeInputSchema.parse(await readJson(request, 18000));
-    if (!process.env.OPENAI_API_KEY)
+    if (!process.env.GEMINI_API_KEY && !process.env.OPENAI_API_KEY)
       throw new HttpError(
         503,
         'AI intake is not configured. Add your workload manually below; all calculations work without AI.',

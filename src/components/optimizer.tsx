@@ -334,8 +334,8 @@ export function Optimizer() {
                   </button>
                 </div>
                 <p className="field-hint">
-                  <LockKeyhole size={11} /> Drafting sends your description to OpenAI. Leave out
-                  secrets and personal data.
+                  <LockKeyhole size={11} /> Drafting sends your description to the AI provider.
+                  Leave out secrets and personal data.
                 </p>
                 {message && (
                   <p className="notice" role="status">
