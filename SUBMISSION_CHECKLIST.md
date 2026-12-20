@@ -11,7 +11,7 @@ A free public LLM cost optimizer, with no login and no email gate before results
 - [x] README.md
 - [x] ARCHITECTURE.md
 - [x] DEVLOG.md — additionally requested in the submission-form screenshot.
-- [x] BUILD_LOG.md — day one notes and five clearly pending daily sections.
+- [x] BUILD_LOG.md — entries for 15 and 20 December; 16–19 December have no recorded work.
 - [x] RETRO.md — actual implementation notes; final personal reflection remains pending.
 - [x] TESTS.md
 - [x] PRICING_SOURCES.md
@@ -19,7 +19,8 @@ A free public LLM cost optimizer, with no login and no email gate before results
 - [x] PROMPTS.md
 - [x] GTM.md
 - [x] UNIT_ECONOMICS.md
-- [x] CUSTOMER_CONVERSATIONS.md — real interviews still required; template is not completion.
+- [x] CUSTOMER_CONVERSATIONS.md — one conversation is summarized; two are still required.
+- [x] USER_INTERVIEWS.md — one startup intern's feedback, paraphrased because exact quotes were not recorded.
 - [x] LANDING_COPY.md
 - [x] METRICS.md
 - [x] .github/workflows/ci.yml
@@ -41,7 +42,7 @@ File presence alone is not a valid submission. Finish the pending evidence hones
 - [ ] Verify real intake, safe fallback, saved reports across restarts, private lead separation, and transactional email to your own address.
 - [x] Verify that a production report has social metadata and serves a dynamic PNG at its public HTTPS URL.
 - [x] Run mobile Lighthouse on the deployed URL. Measured 97 Performance, 100 Accessibility, and 93 Best Practices.
-- [ ] Confirm the latest GitHub commit has green CI checks.
+- [x] Confirm the latest GitHub commit has green CI checks. The [20 December run](https://github.com/shivam62028/Credex/actions/runs/50630510727) passed; recheck after any new push.
 - [x] Record a local walkthrough of the implemented flow. Available at `docs/demo/meterline-demo.webm`; the AI-off fallback is shown honestly.
 - [x] Publish the walkthrough recording and add it and the production URL to README.md alongside the three screenshots.
 - [ ] Update the walkthrough with live intake and email once the production providers are configured.
