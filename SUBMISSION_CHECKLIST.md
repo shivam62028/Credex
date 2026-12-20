@@ -36,13 +36,13 @@ File presence alone is not a valid submission. Finish the pending evidence hones
 - [ ] Conduct three real 10–15-minute customer conversations. Include required context, three genuine quotes each, a surprise, and what changed.
 - [ ] Review and finish the five retrospective answers, 150–400 words each.
 - [x] Connect the dedicated production Neon database and verify the canonical Vercel production URL.
-- [ ] Configure OpenAI, Resend, and the verified sender in Vercel's Production environment.
+- [x] Configure Gemini free-tier intake and Resend's test sender in Vercel Production. The test sender can deliver only to the Resend account address; public email delivery still needs a verified domain.
 - [ ] Check the live provider prices and model tiers once more during submission week.
-- [x] Deploy the app to [credex-xi.vercel.app](https://credex-xi.vercel.app) and verify anonymous access. Live AI and email still need the provider setup below.
-- [ ] Verify real intake, safe fallback, saved reports across restarts, private lead separation, and transactional email to your own address.
+- [x] Deploy the app to [credex-xi.vercel.app](https://credex-xi.vercel.app) and verify anonymous access, live Gemini intake, and a Resend test email.
+- [x] Verify a real intake response, public report persistence, and transactional email to the candidate's own address. Automated tests cover the AI fallback and private lead separation.
 - [x] Verify that a production report has social metadata and serves a dynamic PNG at its public HTTPS URL.
 - [x] Run mobile Lighthouse on the deployed URL. Measured 97 Performance, 100 Accessibility, and 93 Best Practices.
-- [x] Confirm the latest GitHub commit has green CI checks. The [20 December run](https://github.com/shivam62028/Credex/actions/runs/50630510727) passed; recheck after any new push.
+- [x] Confirm the latest GitHub commit has green CI checks. The [Gemini schema run](https://github.com/shivam62028/Credex/actions/runs/50656410847) passed; recheck after any new push.
 - [x] Record a local walkthrough of the implemented flow. Available at `docs/demo/meterline-demo.webm`; the AI-off fallback is shown honestly.
 - [x] Publish the walkthrough recording and add it and the production URL to README.md alongside the three screenshots.
 - [ ] Update the walkthrough with live intake and email once the production providers are configured.

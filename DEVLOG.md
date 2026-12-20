@@ -33,3 +33,7 @@ Do not label the project submission-ready while these items or the real customer
 ## 2026-12-20 — feedback and usage import
 
 The candidate reported one conversation with an intern at a startup. The person wanted less repeated expense entry and a clearer explanation of input tokens. The exact date and words were not recorded, so USER_INTERVIEWS.md uses a paraphrase and says what is missing. I added an in-browser CSV import for monthly request and token totals and a live input-token calculation beside the editor fields. A direct provider connection would need separate credentials, provider-specific data mapping, and ongoing consent; this change does not claim to provide that.
+
+## 2026-12-20 — live provider checks
+
+OpenAI returned `credit_balance_exhausted` with the candidate's key. Since the candidate could not add paid credits, the intake gained a Gemini free-tier option. The first real Gemini response used the wrong field name and shape, despite returning JSON. I added a response schema and kept Zod validation. A second live request returned HTTP 200 with one reviewable workload and the stated 10,000 requests. The user confirmed that the Resend test report arrived in their account inbox. The saved public report returned HTTP 200, exposed its social image metadata, and served a PNG. Resend's `onboarding@resend.dev` test sender cannot deliver to arbitrary visitors. The missing interview evidence and commit days remain missing.
