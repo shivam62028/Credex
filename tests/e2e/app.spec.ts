@@ -11,6 +11,11 @@ test('manual calculation, persistent form, saved public report and mobile layout
   await page.reload();
   await expect(page.getByLabel('Requests / month').first()).toHaveValue('90000');
   await page.screenshot({ path: 'docs/screenshots/01-workload-desktop.png', fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole('button', { name: 'Find my savings' }).click();
   await expect(page.getByRole('heading', { name: 'Your cost estimate' })).toBeVisible();
   await expect(page.getByText('ANNUAL POTENTIAL SAVINGS')).toBeVisible();
@@ -60,7 +65,7 @@ test('email form handles missing delivery configuration and keeps the public rep
 test('AI can fail gracefully and calculations remain available', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Try an example' }).click();
-  await page.getByRole('button', { name: 'Build my workload' }).click();
+  await page.getByRole('button', { name: 'Draft with AI' }).click();
   await expect(page.getByRole('status')).toContainText('AI intake is not configured');
   await page.getByRole('button', { name: 'Find my savings' }).click();
   await expect(page.getByRole('heading', { name: 'Your cost estimate' })).toBeVisible();
@@ -92,7 +97,7 @@ test('AI draft is reviewed before any report is calculated', async ({ page }) =>
   );
   await page.goto('/');
   await page.getByRole('button', { name: 'Try an example' }).click();
-  await page.getByRole('button', { name: 'Build my workload' }).click();
+  await page.getByRole('button', { name: 'Draft with AI' }).click();
   await expect(page.getByText('Draft ready.', { exact: false })).toBeVisible();
   await expect(page.getByText('Estimated', { exact: true })).toHaveCount(3);
   await expect(page.getByText('ANNUAL POTENTIAL SAVINGS')).toHaveCount(0);

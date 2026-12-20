@@ -32,7 +32,7 @@ export function WorkloadCard({
           className="collapse-toggle"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          aria-label={`${expanded ? 'Collapse' : 'Expand'} workload ${index + 1}`}
+          aria-label={`${expanded ? 'Collapse' : 'Expand'} workload ${String(index + 1).padStart(2, '0')}`}
         >
           <span className="workload-number">{String(index + 1).padStart(2, '0')}</span>
           <ChevronDown size={14} className={expanded ? '' : 'rotated'} />

@@ -10,7 +10,6 @@ import {
   LockKeyhole,
   Plus,
   ShieldCheck,
-  Sparkles,
   TrendingDown,
 } from 'lucide-react';
 import { Brand, Footer } from './brand';
@@ -26,7 +25,7 @@ import { post, type Intent } from '@/lib/client';
 const DRAFT_KEY = 'meterline-draft-v1';
 const EXAMPLE_REPORT = calculateReport(exampleLines());
 type Saved = { id: string; url: string; savings: number; created: string };
-type Modal = 'methodology' | 'how' | 'reports' | 'lead' | null;
+type Modal = 'methodology' | 'reports' | 'lead' | null;
 export function Optimizer() {
   const [lines, setLines] = useState<Workload[]>(exampleLines),
     [hydrated, setHydrated] = useState(false),
@@ -167,19 +166,15 @@ export function Optimizer() {
             Optimizer
           </button>
           <button className="nav-item" onClick={() => setModal('reports')}>
-            My reports <span className="tiny-count">{saved.length}</span>
-          </button>
-          <button className="nav-item" onClick={() => setModal('how')}>
-            How it works
+            Saved reports
           </button>
         </nav>
         <button className="method-link" onClick={() => setModal('methodology')}>
-          Behind the numbers <ArrowUpRight size={15} />
+          Pricing & assumptions <ArrowUpRight size={15} />
         </button>
       </header>
       <main id="main" className="main-wrap">
         <div className="breadcrumb">
-          <span>LLM cost optimizer</span>
           <span className="live-pill">
             <span /> Pricing checked {PRICE_CHECKED}
           </span>
@@ -277,16 +272,12 @@ export function Optimizer() {
             <div className="workspace-main">
               <section className="panel intake-panel">
                 <div className="panel-heading">
-                  <div className="heading-with-icon">
-                    <span className="icon-square lilac">
-                      <Sparkles size={18} />
-                    </span>
-                    <div>
-                      <h2>Start with a description</h2>
-                      <p>Your words. We’ll handle the token counts.</p>
-                    </div>
+                  <div>
+                    <h2>Draft from a description</h2>
+                    <p>
+                      Include the models you use, monthly API calls, and any token counts you know.
+                    </p>
                   </div>
-                  <span className="tag">AI ASSISTED</span>
                 </div>
                 <label className="sr-only" htmlFor="description">
                   Describe your LLM workload
@@ -297,7 +288,7 @@ export function Optimizer() {
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="We run a support bot on a frontier model, about 80k chats a month, with a long system prompt. We also tag 200k tickets overnight…"
+                  placeholder="Our support bot uses GPT-6.3 Astra for 80,000 calls a month. About 60% of the input is the same system prompt."
                 />
                 <div className="intake-bottom">
                   <button
@@ -315,18 +306,14 @@ export function Optimizer() {
                     disabled={intakeBusy || description.trim().length < 20}
                     onClick={intake}
                   >
-                    {intakeBusy ? (
-                      <LoaderCircle className="spin" size={14} />
-                    ) : (
-                      <Sparkles size={14} />
-                    )}{' '}
-                    {intakeBusy ? 'Extracting…' : 'Build my workload'}{' '}
+                    {intakeBusy && <LoaderCircle className="spin" size={14} />}
+                    {intakeBusy ? 'Drafting…' : 'Draft with AI'}
                     {!intakeBusy && <ArrowRight size={14} />}
                   </button>
                 </div>
                 <p className="field-hint">
-                  <LockKeyhole size={11} /> Sent to OpenAI only when you click. Leave out secrets
-                  and personal data.
+                  <LockKeyhole size={11} /> Drafting sends your description to OpenAI. Leave out
+                  secrets and personal data.
                 </p>
                 {message && (
                   <p className="notice" role="status">
@@ -334,11 +321,6 @@ export function Optimizer() {
                   </p>
                 )}
               </section>
-              <div className="or-divider">
-                <span />
-                or enter the details yourself
-                <span />
-              </div>
               <form
                 onSubmit={calculate}
                 ref={editor}
@@ -348,10 +330,8 @@ export function Optimizer() {
               >
                 <div className="workload-title">
                   <div>
-                    <h2>
-                      Your workloads <span className="count-badge">{lines.length}</span>
-                    </h2>
-                    <p className="muted">One line for each job your models do.</p>
+                    <h2>Your workloads</h2>
+                    <p className="muted">Add one workload per model and task.</p>
                   </div>
                   <span className="autosave">
                     <Check size={12} /> {hydrated ? 'Saved on this device' : 'Loading draft…'}
@@ -428,61 +408,25 @@ export function Optimizer() {
             </aside>
           </div>
         )}
-        <section className="providers-strip" aria-label="Supported providers">
-          <span>Providers compared</span>
-          <div>
-            <b className="openai-logo">◉ OpenAI</b>
-            <b>ANTHROPIC</b>
-            <b className="google-logo">
-              Google <span>Gemini</span>
-            </b>
-            <b className="mistral-logo">▟ mistral</b>
-            <b className="deepseek-logo">deepseek</b>
-            <b className="together-logo">
-              together<span> ai</span>
-            </b>
-          </div>
-        </section>
         <Footer />
       </main>
       {modal && (
         <ModalFrame
           title={
             modal === 'methodology'
-              ? 'Behind every number'
-              : modal === 'how'
-                ? 'From workload to a smaller bill'
-                : modal === 'reports'
-                  ? 'Your saved reports'
-                  : intent === 'alerts'
-                    ? 'Price alert signup'
-                    : intent === 'call'
-                      ? 'Request a call'
-                      : 'Email your report'
+              ? 'Pricing & assumptions'
+              : modal === 'reports'
+                ? 'Your saved reports'
+                : intent === 'alerts'
+                  ? 'Price alert signup'
+                  : intent === 'call'
+                    ? 'Request a call'
+                    : 'Email your report'
           }
           close={() => setModal(null)}
         >
           {modal === 'methodology' ? (
             <Methodology />
-          ) : modal === 'how' ? (
-            <div className="prose">
-              <p>
-                <b>01 — Describe your stack.</b> Add up to ten workloads manually, or use AI to
-                draft up to five. Review every estimate before calculating.
-              </p>
-              <p>
-                <b>02 — Get a deterministic comparison.</b> We compare eligible models, then explore
-                routing, caching, and batch pricing. Each dollar appears once in the breakdown.
-              </p>
-              <p>
-                <b>03 — Make a plan.</b> Test model quality on your own data. Download a report, or
-                create a public link and optionally email it to yourself.
-              </p>
-              <p>
-                No login, no email gate. Your form stays on this device until you explicitly create
-                a public report or use AI intake.
-              </p>
-            </div>
           ) : modal === 'reports' ? (
             <div className="saved-list">
               {saved.length ? (

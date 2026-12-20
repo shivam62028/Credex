@@ -13,7 +13,6 @@ import {
   LoaderCircle,
   ShieldCheck,
   TrendingDown,
-  Zap,
 } from 'lucide-react';
 import { TASKS, TIER_NAMES } from '@/lib/catalog';
 import { money, type Report } from '@/lib/engine';
@@ -107,7 +106,7 @@ export function ReportView({
           <div className="panel-heading">
             <div>
               <h2>Where the savings come from</h2>
-              <p>Applied in this order. Every dollar counted once.</p>
+              <p>Monthly changes, applied from top to bottom.</p>
             </div>
             <span className="icon-square neutral">
               <Layers3 size={18} />
@@ -142,13 +141,16 @@ export function ReportView({
             <b>{money(report.optimized)} optimized</b>
           </div>
           <div className="lever-rows">
-            {levers.map((l, i) => (
+            {levers.map((l) => (
               <div key={l.key}>
                 <span>
                   <span className={`legend-dot bar-${l.color}`} />
-                  <small>0{i + 1}</small> {l.label}
+                  {l.label}
                 </span>
-                <strong>−{money(report.levers[l.key])}</strong>
+                <strong>
+                  {report.levers[l.key] > 0 ? '−' : ''}
+                  {money(report.levers[l.key])}
+                </strong>
               </div>
             ))}
           </div>
@@ -159,13 +161,9 @@ export function ReportView({
           </p>
         </section>
         <section className="commit-card">
-          <div className="eyebrow">
-            <Zap size={14} /> ONE MORE POSSIBILITY
-          </div>
           <h2>Committed capacity</h2>
           <p>
-            Illustrative Meterline committed capacity: a flat{' '}
-            <b>20% off the remaining list-price estimate.</b>
+            This scenario assumes <b>20% off the remaining list-price estimate.</b>
           </p>
           <div className="commit-number">
             <strong>{money(report.committedSavings)}</strong>
@@ -176,12 +174,12 @@ export function ReportView({
             <b>{money(report.committedCost)}/mo</b>
           </div>
           <small>
-            Separate from your headline savings. Assumed discount; not an available commercial
-            quote. Meterline is fictional.
+            The totals above exclude this discount. This is an estimate for the Meterline
+            assignment.
           </small>
           {onLead && report.savings > 1000 && (
             <button className="button green" disabled={sharing} onClick={() => onLead('call')}>
-              Explore a Meterline call <ArrowUpRight size={16} />
+              Request a Meterline call <ArrowUpRight size={16} />
             </button>
           )}
         </section>
@@ -190,9 +188,7 @@ export function ReportView({
         <div className="panel-heading">
           <div>
             <h2>Recommendations by workload</h2>
-            <p>Review the suggested changes and compare eligible models.</p>
           </div>
-          <span className="tag">{report.results.length} WORKLOADS</span>
         </div>
         {report.results.map((r, i) => (
           <article className="result-line" key={r.line.id}>

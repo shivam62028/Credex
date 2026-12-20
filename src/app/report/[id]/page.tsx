@@ -42,16 +42,14 @@ export default async function SharedReport({ params }: Props) {
         </Link>
       </header>
       <main id="main" className="main-wrap public-main">
-        <div className="eyebrow">THE METERLINE COST REPORT</div>
         <h1 className="report-title">Shared cost estimate</h1>
         <p className="muted public-subtitle">
-          A transparent snapshot of {report.results.length} LLM workloads. Prices checked{' '}
-          {report.priceChecked}.
+          {report.results.length} {report.results.length === 1 ? 'workload' : 'workloads'}. Prices
+          checked {report.priceChecked}.
         </p>
         <ReportView report={report} publicReport />
         <section className="share-growth">
-          <h2>What could your stack save?</h2>
-          <p>Bring your own workload. Get the same clear breakdown.</p>
+          <h2>Estimate your own costs</h2>
           <Link className="button green" href="/">
             Find my savings <ArrowRight size={15} />
           </Link>

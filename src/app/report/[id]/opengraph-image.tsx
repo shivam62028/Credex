@@ -63,8 +63,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       </div>
       <div style={{ display: 'flex', marginTop: 24, fontSize: 26 }}>
         {report
-          ? `${report.percent.toFixed(1)}% less spend · ${report.results.length} workloads · Transparent math`
-          : 'Find headroom in your LLM budget.'}
+          ? `${report.percent.toFixed(1)}% less spend · ${report.results.length} workloads`
+          : 'Compare model and usage costs.'}
       </div>
       <div style={{ display: 'flex', marginTop: 'auto', color: '#a2b5aa', fontSize: 18 }}>
         Potential savings, before commitments. Validate quality before switching.

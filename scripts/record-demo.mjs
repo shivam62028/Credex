@@ -15,7 +15,7 @@ await page.goto('http://localhost:3000');
 await pause(2500);
 await page.getByRole('button', { name: 'Try an example' }).click();
 await pause();
-await page.getByRole('button', { name: 'Build my workload' }).click();
+await page.getByRole('button', { name: 'Draft with AI' }).click();
 await page.getByRole('status').waitFor();
 await pause(2500);
 await page.getByLabel('Requests / month').first().scrollIntoViewIfNeeded();

@@ -175,12 +175,6 @@ svg {
   color: #234a36;
   font-weight: 650;
 }
-.tiny-count {
-  font-size: 10px;
-  border: 1px solid var(--line);
-  padding: 0 5px;
-  border-radius: 4px;
-}
 .method-link {
   display: flex;
   gap: 10px;
@@ -277,11 +271,6 @@ svg {
   color: #59694e;
   font-size: 11px;
   margin-top: 4px;
-}
-.heading-with-icon {
-  display: flex;
-  gap: 12px;
-  align-items: center;
 }
 .icon-square {
   width: 38px;
@@ -420,20 +409,8 @@ svg {
   font-weight: 650;
   text-decoration: underline;
 }
-.or-divider {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 10px;
-  color: #59694e;
-  padding: 21px 18px;
-}
-.or-divider span {
-  height: 1px;
-  background: var(--line);
-  flex: 1;
-}
 .workload-title {
+  margin-top: 25px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -443,13 +420,6 @@ svg {
   display: flex;
   gap: 9px;
   align-items: center;
-}
-.count-badge {
-  background: #e9eddf;
-  border-radius: 4px;
-  padding: 1px 6px;
-  font-size: 10px;
-  color: #60724b;
 }
 .workload-title p {
   font-size: 11px;
@@ -678,64 +648,6 @@ input[type='checkbox'] {
   min-width: 190px;
   padding: 14px 20px;
   box-shadow: 0 3px 4px #bed19c2b;
-}
-.providers-strip {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 28px 0;
-  display: flex;
-  align-items: center;
-  gap: 38px;
-  margin-top: 24px;
-}
-.providers-strip > span {
-  font-size: 10px;
-  letter-spacing: 1.3px;
-  line-height: 1.7;
-  color: #59694e;
-  white-space: nowrap;
-}
-.providers-strip > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 23px;
-  flex: 1;
-  color: #59694e;
-  filter: none;
-  opacity: 1;
-}
-.providers-strip b {
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.6px;
-  white-space: nowrap;
-}
-.providers-strip b:nth-child(2) {
-  font-size: 12px;
-  letter-spacing: 0.3px;
-  font-family: Georgia, serif;
-}
-.providers-strip .google-logo {
-  font-size: 19px;
-  font-weight: 500;
-}
-.google-logo span {
-  font-size: 11px;
-}
-.providers-strip .mistral-logo {
-  font-size: 18px;
-  font-weight: 750;
-}
-.providers-strip .deepseek-logo {
-  font-size: 18px;
-  letter-spacing: -0.8px;
-}
-.providers-strip .together-logo {
-  font-weight: 600;
-}
-.together-logo span {
-  font-weight: 400;
 }
 .footer {
   display: flex;
@@ -1466,18 +1378,6 @@ td b {
   .intake-panel {
     padding: 0 18px 18px;
   }
-  .providers-strip {
-    gap: 24px;
-  }
-  .providers-strip > div {
-    gap: 15px;
-  }
-  .providers-strip b {
-    font-size: 13px !important;
-  }
-  .providers-strip b:nth-child(2) {
-    font-size: 10px !important;
-  }
   .results-grid {
     grid-template-columns: minmax(0, 1fr) 290px;
   }
@@ -1544,9 +1444,6 @@ td b {
   .intake-panel .panel-heading h2 {
     font-size: 15px;
   }
-  .heading-with-icon {
-    gap: 9px;
-  }
   .icon-square {
     width: 32px;
     height: 32px;
@@ -1585,20 +1482,6 @@ td b {
     min-width: 0;
     font-size: 11px;
     padding: 12px 15px;
-  }
-  .providers-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .providers-strip > span br {
-    display: none;
-  }
-  .providers-strip > span {
-    font-size: 10px;
-  }
-  .providers-strip > div {
-    width: 100%;
   }
   .results-grid {
     grid-template-columns: 1fr 260px;
@@ -1689,9 +1572,6 @@ td b {
   .method-link {
     display: none;
   }
-  .tiny-count {
-    font-size: 10px;
-  }
   .breadcrumb {
     font-size: 10px;
     padding-top: 20px;
@@ -1755,14 +1635,14 @@ td b {
     gap: 12px;
   }
   .field-grid label {
-    font-size: 10px;
+    font-size: 12px;
   }
   .field-grid.three {
     gap: 9px;
   }
   label > input:not([type='checkbox']):not([type='range']),
   label > select {
-    font-size: 11px;
+    font-size: 13px;
     height: 40px;
     padding-left: 10px;
   }
@@ -1792,22 +1672,6 @@ td b {
     min-height: 45px;
     font-size: 12px;
     padding: 12px 16px;
-  }
-  .providers-strip {
-    margin-top: 17px;
-    padding: 22px 0;
-  }
-  .providers-strip > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    row-gap: 18px;
-    column-gap: 15px;
-  }
-  .providers-strip b {
-    font-size: 14px !important;
-  }
-  .providers-strip b:nth-child(2) {
-    font-size: 10px !important;
   }
   .footer {
     font-size: 10px;
