@@ -11,7 +11,7 @@ export async function POST(request: Request) {
         503,
         'AI intake is not configured. Add your workload manually below; all calculations work without AI.',
       );
-    await rateLimit(request, 'intake', 5);
+    await rateLimit(request, 'intake', 10);
     // $0.01 reserved per call against a $4.50 global daily budget (UTC).
     if (
       !(await reserveCounter(
