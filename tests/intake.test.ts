@@ -28,6 +28,10 @@ describe('AI boundary and cost controls', () => {
     expect(result.lines[0].modelId).toBe('gpt-6.3-astra');
     expect(fetchMock.mock.calls[0][0]).toContain('gemini-3.5-flash-lite');
     expect(fetchMock.mock.calls[0][1].headers['x-goog-api-key']).toBe('test-only');
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.generationConfig.responseJsonSchema.properties.lines.items.required).toContain(
+      'requests',
+    );
   });
   it('accepts structured output only after schema validation', async () => {
     vi.stubGlobal(
