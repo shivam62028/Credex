@@ -20,12 +20,12 @@ No paid API call has been made. No real email has been sent; provider delivery i
 
 ## Deployment verification — complete with real measurements
 
-- Production URL: pending.
-- Public repository URL: pending; the user will supply the destination.
+- Production URL: [credex-xi.vercel.app](https://credex-xi.vercel.app). An anonymous request opened the home page, saved a synthetic report, read the public report with its social tags, and downloaded the generated PNG.
+- Public repository URL: [shivam62028/Credex](https://github.com/shivam62028/Credex). The first [GitHub Actions run](https://github.com/shivam62028/Credex/actions/runs/50625066946) passed.
 - Successful real intake: pending API credentials.
 - Successful transactional email to an address owned by the candidate: pending verified sender and credentials.
-- Postgres smoke test: pending database.
-- Mobile Lighthouse on deployed URL: pending; do not substitute localhost scores.
-- Public demo video link: pending; local recording is available in `docs/demo/`.
+- Postgres smoke test: the production app wrote and read a public snapshot using its dedicated Neon database. The snapshot omitted the custom workload name.
+- Mobile Lighthouse on [the deployed homepage](https://credex-xi.vercel.app): **97 Performance, 100 Accessibility, 93 Best Practices**. Measured with Lighthouse 12.8.2 using the mobile preset.
+- Public demo video: [download the recorded walkthrough](https://raw.githubusercontent.com/shivam62028/Credex/main/docs/demo/meterline-demo.webm).
 
 Do not label the project submission-ready while these items or the real customer conversations are missing.

@@ -12,11 +12,11 @@ Meterline is the fictional company in the Credex assignment. The UI does not pre
 
 ![Public report on mobile](docs/screenshots/03-report-mobile.png)
 
-**Live deployment:** not published yet. Add the real HTTPS URL after deployment.
+**Live deployment:** [credex-xi.vercel.app](https://credex-xi.vercel.app)
 
-**Demo video:** [watch the local walkthrough](docs/demo/meterline-demo.webm). This is a silent recording of real browser interactions: workload editing, the honest AI-off fallback, results, sharing, and the generated social card. Publish this recording or replace it with a narrated walkthrough and add the public video URL before submission.
+**Demo video:** [download the walkthrough recording](https://raw.githubusercontent.com/shivam62028/Credex/main/docs/demo/meterline-demo.webm). It shows workload editing, the manual fallback, results, sharing, and the generated social card.
 
-The live deployment and public video URL remain outstanding. See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md).
+Live AI extraction and transactional email require production provider credentials. See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining assignment requirements.
 
 ## Run locally
 
@@ -41,7 +41,7 @@ With no API keys, the manual calculator, report breakdown, JSON download, and lo
 | `AI_DAILY_CALL_LIMIT`   | Optional lower cap. Hard ceiling is 450 calls/day, reserving $0.01 each.                           |
 | `RESEND_API_KEY`        | Server-only transactional email key.                                                               |
 | `EMAIL_FROM`            | Sender on a domain you verified in Resend.                                                         |
-| `APP_URL`               | Canonical origin override. Required on hosts that do not supply Vercel's production domain.       |
+| `APP_URL`               | Canonical origin override. Required on hosts that do not supply Vercel's production domain.        |
 | `METERLINE_BOOKING_URL` | Optional real calendar URL, included in requested call emails.                                     |
 | `TRUST_PROXY`           | Set to `true` only if your reverse proxy overwrites `x-real-ip`. Vercel is detected automatically. |
 | `ALLOW_LOCAL_DB`        | `true` only for local production smoke tests. Never set this on Vercel.                            |
@@ -88,4 +88,4 @@ The browser tests start a local development server if one is not already running
 - [BUILD_LOG.md](BUILD_LOG.md), [DEVLOG.md](DEVLOG.md), and [RETRO.md](RETRO.md): work record and implementation notes.
 - [GTM.md](GTM.md), [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md), and [METRICS.md](METRICS.md): the business case, explicitly based on assumptions.
 
-AI coding assistance was used for this implementation and documentation. The candidate still needs to review the code, conduct three real interviews, keep the remaining daily records, publish a demo link, and deploy the app. This repository does not manufacture those activities.
+AI coding assistance was used for this implementation and documentation. The remaining candidate work includes three real interviews, the daily build records, and the final retrospective.

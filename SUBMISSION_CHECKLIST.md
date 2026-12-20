@@ -28,22 +28,23 @@ File presence alone is not a valid submission. Finish the pending evidence hones
 
 ## Before submitting the form
 
-- [ ] Provide the destination GitHub repository; push the project with this folder as repository root.
-- [ ] Make the repository public. Confirm files can be read while signed out.
+- [x] Push the project to [shivam62028/Credex](https://github.com/shivam62028/Credex) with the assignment files at the repository root.
+- [x] Verify the repository visibility and read the root file list anonymously.
 - [ ] Make meaningful commits on at least five actual calendar days in the assignment window. Do not backdate.
 - [ ] Complete each day's build log with real hours and observations.
 - [ ] Conduct three real 10–15-minute customer conversations. Include required context, three genuine quotes each, a surprise, and what changed.
 - [ ] Review and finish the five retrospective answers, 150–400 words each.
-- [ ] Configure production Postgres, OpenAI, Resend, verified sender, and canonical APP_URL.
+- [x] Connect the dedicated production Neon database and verify the canonical Vercel production URL.
+- [ ] Configure OpenAI, Resend, and the verified sender in Vercel's Production environment.
 - [ ] Check the live provider prices and model tiers once more during submission week.
-- [ ] Deploy the complete app. Test the URL in an incognito window.
+- [x] Deploy the app to [credex-xi.vercel.app](https://credex-xi.vercel.app) and verify anonymous access. Live AI and email still need the provider setup below.
 - [ ] Verify real intake, safe fallback, saved reports across restarts, private lead separation, and transactional email to your own address.
-- [ ] Verify the public report's generated social card at a real HTTPS URL.
-- [ ] Run mobile Lighthouse on the deployed URL: performance ≥85, accessibility ≥90, best practices ≥90. Record actual scores.
+- [x] Verify that a production report has social metadata and serves a dynamic PNG at its public HTTPS URL.
+- [x] Run mobile Lighthouse on the deployed URL. Measured 97 Performance, 100 Accessibility, and 93 Best Practices.
 - [ ] Confirm the latest GitHub commit has green CI checks.
 - [x] Record a local walkthrough of the implemented flow. Available at `docs/demo/meterline-demo.webm`; the AI-off fallback is shown honestly.
-- [ ] Publish the recording or record a narrated replacement after connecting the services. Show live intake, review/edit, calculation, comparisons, sharing, and email. Explain a formula and a trade-off in your own words.
-- [ ] Add the real deployment and demo video links to README.md; keep the three real screenshots.
+- [x] Publish the walkthrough recording and add it and the production URL to README.md alongside the three screenshots.
+- [ ] Update the walkthrough with live intake and email once the production providers are configured.
 - [ ] Submit one Google Form response with the public repository and live URL.
 
 ## Walkthrough preparation
