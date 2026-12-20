@@ -18,6 +18,8 @@ Meterline is the fictional company in the Credex assignment. The UI does not pre
 
 Live AI extraction and transactional email require production provider credentials. For a free-tier AI option, create a key in Google AI Studio and set `GEMINI_API_KEY` in Vercel Production. When present, it is used before OpenAI. Free-tier availability and limits depend on the Google project. See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining assignment requirements.
 
+For a small demo without a sending domain, Gmail SMTP is also supported. Set `GMAIL_USER` to your Gmail address and `GMAIL_APP_PASSWORD` to a Google app password in Vercel Production, then redeploy. This selects Gmail before Resend and sends from that Gmail address. The app keeps its 100-message daily cap; Gmail's own limits also apply. Never use your normal Google password. Google requires 2-Step Verification to create an app password, and some account types do not offer this option. SMTP cannot guarantee exactly-once delivery after an ambiguous network failure, so check the sent mailbox before retrying a timeout.
+
 ## Run locally
 
 Use Node.js 22.14 or newer in the 22.x line. Local development uses Node's SQLite driver and writes `data/meterline.sqlite`; no database account is needed to try it.

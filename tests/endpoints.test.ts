@@ -7,6 +7,7 @@ import { POST as intake } from '../src/app/api/intake/route';
 import { saveReport } from '../src/lib/reports';
 import { query } from '../src/lib/db';
 import { exampleLines } from '../src/lib/schema';
+import nodemailer from 'nodemailer';
 
 beforeAll(() => {
   vi.stubEnv('DATABASE_URL', '');
@@ -24,6 +25,32 @@ function request(endpoint: string, body: unknown) {
 }
 
 describe('connected endpoint behavior with provider HTTP mocked', () => {
+  it('sends through Gmail to a recipient other than the sender', async () => {
+    vi.stubEnv('GMAIL_USER', 'sender@gmail.com');
+    vi.stubEnv('GMAIL_APP_PASSWORD', 'test-only');
+    const sendMail = vi.fn().mockResolvedValue({ accepted: ['reviewer@example.com'] });
+    const transport = vi
+      .spyOn(nodemailer, 'createTransport')
+      .mockReturnValue({ sendMail } as unknown as ReturnType<typeof nodemailer.createTransport>);
+    try {
+      const { id } = await saveReport(exampleLines());
+      const result = await submitLead(
+        request('leads', {
+          reportId: id,
+          email: 'reviewer@example.com',
+          intent: 'report',
+          consent: true,
+        }),
+      );
+      expect(result.status).toBe(200);
+      expect(sendMail.mock.calls[0][0].to).toBe('reviewer@example.com');
+      expect(sendMail.mock.calls[0][0].from.address).toBe('sender@gmail.com');
+    } finally {
+      transport.mockRestore();
+      vi.stubEnv('GMAIL_USER', '');
+      vi.stubEnv('GMAIL_APP_PASSWORD', '');
+    }
+  });
   it('stores a private lead and uses one idempotent email for repeated submissions', async () => {
     vi.stubEnv('RESEND_API_KEY', 'test-only-not-a-real-key');
     vi.stubEnv('EMAIL_FROM', 'Reports <reports@example.com>');

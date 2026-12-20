@@ -12,7 +12,7 @@ A free public LLM cost optimizer, with no login and no email gate before results
 - [x] ARCHITECTURE.md
 - [x] DEVLOG.md — additionally requested in the submission-form screenshot.
 - [x] BUILD_LOG.md — entries for 15 and 20 December; 16–19 December have no recorded work.
-- [x] RETRO.md — actual implementation notes; final personal reflection remains pending.
+- [x] RETRO.md — five reflections based on recorded work and the candidate's 7–8/10 self-rating.
 - [x] TESTS.md
 - [x] PRICING_SOURCES.md
 - [x] MODEL_TIERS.md
@@ -34,7 +34,7 @@ File presence alone is not a valid submission. Finish the pending evidence hones
 - [ ] Make meaningful commits on at least five actual calendar days in the assignment window. Do not backdate.
 - [ ] Complete each day's build log with real hours and observations.
 - [ ] Conduct three real 10–15-minute customer conversations. Include required context, three genuine quotes each, a surprise, and what changed.
-- [ ] Review and finish the five retrospective answers, 150–400 words each.
+- [x] Finish the five retrospective answers from recorded work, with missing evidence explicitly acknowledged.
 - [x] Connect the dedicated production Neon database and verify the canonical Vercel production URL.
 - [x] Configure Gemini free-tier intake and Resend's test sender in Vercel Production. The test sender can deliver only to the Resend account address; public email delivery still needs a verified domain.
 - [ ] Check the live provider prices and model tiers once more during submission week.

@@ -4,6 +4,7 @@ import { readJson, rateLimit, apiError, HttpError, appUrl } from '@/lib/http';
 import { query, reserveCounter } from '@/lib/db';
 import { getReport } from '@/lib/reports';
 import { money } from '@/lib/engine';
+import nodemailer from 'nodemailer';
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
   try {
@@ -12,7 +13,8 @@ export async function POST(request: Request) {
     await rateLimit(request, 'leads', 5);
     const report = await getReport(lead.reportId);
     if (!report) throw new HttpError(404, 'Report not found. Create a new public report first.');
-    if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM)
+    const gmail = Boolean(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+    if (!gmail && (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM))
       throw new HttpError(
         503,
         'Email delivery is not configured yet. You can still copy or download your report.',
@@ -48,21 +50,42 @@ export async function POST(request: Request) {
         : lead.intent === 'alerts'
           ? '\nYour interest in price alerts is saved. Automatic price monitoring is not enabled in this MVP.'
           : '';
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      signal: AbortSignal.timeout(10000),
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': `report-${id}`,
-      },
-      body: JSON.stringify({
-        from: process.env.EMAIL_FROM,
-        to: [email],
-        subject: `Your Meterline report: ${money(report.savings)}/month potential savings`,
-        text: `Your LLM cost report is ready.\n\nCurrent: ${money(report.current)}/month\nOptimized: ${money(report.optimized)}/month\nAnnual potential savings: ${money(report.annualSavings)}\n\nView your public report: ${url}\n\nEstimates are scenarios, not guarantees. Validate model quality before switching.${extra}\n\nMeterline is a fictional company used for this assignment. You requested this email; no marketing subscription was added.`,
-      }),
-    }).catch(() => null);
+    const subject = `Your Meterline report: ${money(report.savings)}/month potential savings`;
+    const text = `Your LLM cost report is ready.\n\nCurrent: ${money(report.current)}/month\nOptimized: ${money(report.optimized)}/month\nAnnual potential savings: ${money(report.annualSavings)}\n\nView your public report: ${url}\n\nEstimates are scenarios, not guarantees. Validate model quality before switching.${extra}\n\nMeterline is a fictional company used for this assignment. You requested this email; no marketing subscription was added.`;
+    const response = gmail
+      ? await nodemailer
+          .createTransport({
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
+            auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
+            connectionTimeout: 10000,
+            socketTimeout: 15000,
+          })
+          .sendMail({
+            from: { name: 'Meterline', address: process.env.GMAIL_USER! },
+            to: email,
+            subject,
+            text,
+            messageId: `<report-${id}@meterline.local>`,
+          })
+          .then((result) => ({ ok: result.accepted.length > 0 }))
+          .catch(() => null)
+      : await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          signal: AbortSignal.timeout(10000),
+          headers: {
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json',
+            'Idempotency-Key': `report-${id}`,
+          },
+          body: JSON.stringify({
+            from: process.env.EMAIL_FROM,
+            to: [email],
+            subject,
+            text,
+          }),
+        }).catch(() => null);
     if (!response?.ok) {
       await query('UPDATE leads SET email_status=$1 WHERE id=$2', ['failed', id]);
       throw new HttpError(

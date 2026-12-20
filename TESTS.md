@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm ci` first, then `npm test`. The unit suite contains 41 tests across seven files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
+Run `npm ci` first, then `npm test`. The unit suite contains 42 tests across seven files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
 
 `tests/usage-import.test.ts` checks that imported monthly token totals become the intended per-request averages and that unsupported models or invalid averages are rejected.
 
@@ -56,7 +56,7 @@ Provider HTTP is mocked. These test the boundary, not the model's understanding 
 3. Malformed JSON produces a client error.
 4. Vercel's stable production domain is used unless the project specifies an explicit origin.
 
-## `tests/endpoints.test.ts` — 3 tests
+## `tests/endpoints.test.ts` — 4 tests
 
 1. A private lead is saved, repeated submission does not send a second email, and the mocked email contains the actual report URL.
 2. Provider failure produces an honest delivery error; a retry uses the same idempotency key.
@@ -82,3 +82,4 @@ For a local production smoke test, build first, then run with `E2E_PRODUCTION=tr
 ## Checks that still require a deployment
 
 The local suite is not evidence of a real OpenAI response, email delivery, Postgres behavior under concurrency, a reachable public URL, or Lighthouse scores on that URL. Test those with your own connected services and record the actual results in `DEVLOG.md`. The backend intentionally reports a configuration error instead of pretending an unconfigured integration succeeded.
+
