@@ -34,7 +34,7 @@ export function LeadForm({ reportId, intent }: { reportId: string; intent: Inten
     return (
       <div className="empty-state">
         <Check size={35} />
-        <h3>You’re all set.</h3>
+        <h3>Email request complete</h3>
         <p role="status">{message}</p>
       </div>
     );
@@ -42,10 +42,10 @@ export function LeadForm({ reportId, intent }: { reportId: string; intent: Inten
     <form className="lead-form" onSubmit={submit}>
       <p className="muted">
         {intent === 'call'
-          ? 'Get your report and request a conversation. Meterline is fictional; a real calendar must be configured for booking.'
+          ? 'Request a conversation and receive a copy of your report. Booking depends on calendar availability.'
           : intent === 'alerts'
             ? 'Receive your report and register interest in price alerts. Automatic price monitoring is not enabled yet.'
-            : 'A useful report, one email away. Your email and company stay separate from the public report.'}
+            : 'We’ll send a link to your report. The public page shows workload details. Your contact information stays private.'}
       </p>
       <label>
         Email address

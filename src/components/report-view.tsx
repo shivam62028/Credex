@@ -20,12 +20,14 @@ import { money, type Report } from '@/lib/engine';
 import type { Intent } from '@/lib/client';
 export function ReportView({
   report,
+  actionStatus,
   onShare,
   onLead,
   sharing = false,
   publicReport = false,
 }: {
   report: Report;
+  actionStatus?: React.ReactNode;
   onShare?: () => void;
   onLead?: (intent: Intent) => void;
   sharing?: boolean;
@@ -77,12 +79,15 @@ export function ReportView({
             ANNUAL POTENTIAL SAVINGS <ArrowUpRight size={17} />
           </span>
           <strong>{money(report.annualSavings)}</strong>
-          <p>That’s {money(report.savings)} back every month.</p>
+          <p>{money(report.savings)} in potential monthly savings</p>
         </div>
       </div>
       <div className="report-actions">
         <span>
-          <ShieldCheck size={14} /> A scenario to validate, with published prices.
+          <ShieldCheck size={14} />{' '}
+          {onShare
+            ? 'Anyone with a public link can see models, volumes, and savings.'
+            : 'Estimates use published prices.'}
         </span>
         <div>
           <button className="button secondary small" onClick={download}>
@@ -90,12 +95,13 @@ export function ReportView({
           </button>
           {onShare && (
             <button className="button dark small" onClick={onShare} disabled={sharing}>
-              {sharing ? <LoaderCircle size={14} className="spin" /> : <Copy size={14} />} Create /
-              copy public link
+              {sharing ? <LoaderCircle size={14} className="spin" /> : <Copy size={14} />} Copy
+              public link
             </button>
           )}
         </div>
       </div>
+      {actionStatus}
       <div className="results-grid">
         <section className="panel savings-panel">
           <div className="panel-heading">
@@ -156,10 +162,7 @@ export function ReportView({
           <div className="eyebrow">
             <Zap size={14} /> ONE MORE POSSIBILITY
           </div>
-          <h2>
-            A little commitment.
-            <br /> A little more headroom.
-          </h2>
+          <h2>Committed capacity</h2>
           <p>
             Illustrative Meterline committed capacity: a flat{' '}
             <b>20% off the remaining list-price estimate.</b>
@@ -186,8 +189,8 @@ export function ReportView({
       <section className="panel breakdown-panel">
         <div className="panel-heading">
           <div>
-            <h2>Your workload, right-sized</h2>
-            <p>A practical next step for every line.</p>
+            <h2>Recommendations by workload</h2>
+            <p>Review the suggested changes and compare eligible models.</p>
           </div>
           <span className="tag">{report.results.length} WORKLOADS</span>
         </div>
@@ -301,8 +304,8 @@ export function ReportView({
           <div>
             <h2>
               {report.savings < 50
-                ? 'Your stack is already running lean.'
-                : 'Good insights deserve a place in your inbox.'}
+                ? 'Estimated savings are under $50 a month'
+                : 'Email yourself a copy'}
             </h2>
             <p>
               {report.savings < 50

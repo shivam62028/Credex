@@ -2,33 +2,30 @@
 
 ## Hero
 
-**Headline:** Big ideas. Smaller AI bills.
+**Headline** Estimate your LLM costs
 
-**Subheadline:** Find the right models for your workload. Keep the quality. Cut the unnecessary spend.
+**Subheadline** Enter your monthly usage to compare models and see how much caching, routing, or batch processing could save.
 
-**Primary CTA:** Find my savings
+**Primary CTA** Enter your usage
 
-**Supporting line:** Free to use. No login. Transparent math.
+## Example
 
-## Explanation
-
-One line for each job your models do. Compare model choices, cache repeated context, and batch the requests that can wait. Every estimate shows its assumptions before you change your stack.
+The example card calculates its numbers from two editable workloads, a support chat and a ticket tagging job. It gives visitors a concrete before-and-after comparison using sample data.
 
 ## Social proof
 
-**Mocked example, not a testimonial:** A support bot and a nightly tagging job can need very different models. Try the editable example to see how the comparison works.
+**Mocked testimonial for layout review**
 
-No customer names, adoption counts, company logos, or invented quotes are presented as social proof. Provider names in the interface indicate coverage, not partnership or endorsement.
+> Seeing the cost of support chat and overnight tagging separately helped me decide which model to evaluate first.
+
+Fictional example from an engineering lead at a small SaaS team. Replace this draft with a real quote after receiving permission to publish it.
 
 ## Results copy
 
-**Main result:** A better way to spend.
-
-**High savings:** Explore a Meterline call. See what a separate committed-capacity scenario could add. Meterline is fictional; a real booking service must be configured.
-
-**Low savings:** Your stack is already running lean. There's less than $50/month left to save in this scenario. Register interest in future price alerts.
-
-**Report email:** Good insights deserve a place in your inbox. Save your report after seeing the numbers. No account, no unrelated marketing.
+- **Report title** Your cost estimate
+- **High estimated savings** Explore a Meterline call and compare the separate committed-capacity estimate.
+- **Estimated savings below $50/month** Register interest in future price alerts.
+- **Email** Email yourself a copy. Your public report includes models and volumes. Your email and company details stay private.
 
 ## FAQ
 

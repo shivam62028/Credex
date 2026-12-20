@@ -41,7 +41,7 @@ With no API keys, the manual calculator, report breakdown, JSON download, and lo
 | `AI_DAILY_CALL_LIMIT`   | Optional lower cap. Hard ceiling is 450 calls/day, reserving $0.01 each.                           |
 | `RESEND_API_KEY`        | Server-only transactional email key.                                                               |
 | `EMAIL_FROM`            | Sender on a domain you verified in Resend.                                                         |
-| `APP_URL`               | Canonical origin, e.g. `https://your-project.vercel.app`. Required in production.                  |
+| `APP_URL`               | Canonical origin override. Required on hosts that do not supply Vercel's production domain.       |
 | `METERLINE_BOOKING_URL` | Optional real calendar URL, included in requested call emails.                                     |
 | `TRUST_PROXY`           | Set to `true` only if your reverse proxy overwrites `x-real-ip`. Vercel is detected automatically. |
 | `ALLOW_LOCAL_DB`        | `true` only for local production smoke tests. Never set this on Vercel.                            |
@@ -50,11 +50,11 @@ No variable uses the `NEXT_PUBLIC_` prefix. Do not commit `.env.local`. Use a de
 
 ## Deploy
 
-1. Push this folder as the root of a public GitHub repository when the repository is ready.
-2. Create a Vercel project using that repository and the Next.js preset.
-3. Create a Neon or Supabase Postgres database. Add its pooled connection string as `DATABASE_URL`, with the provider's recommended TLS parameters. Tables are created on the first backend request; the database role needs table creation permission on first setup.
-4. Set `APP_URL` to the exact deployed origin. Add OpenAI and Resend keys, plus a verified sender. Do not enable `ALLOW_LOCAL_DB`.
-5. Deploy. Test in an incognito window: manual input, AI extraction, public link, social preview image, and an email to an address you own.
+1. Push this folder to the public GitHub repository. `package.json` and the assignment Markdown files belong at the repository root.
+2. In Vercel, import the GitHub repository. Select the **Next.js** preset and leave the root directory as **./**. The production branch is `main`.
+3. Create a Neon or Supabase database and add its pooled connection string as `DATABASE_URL` in Vercel's **Production** environment. Tables are created on the first backend request, so the role needs permission to create them.
+4. Add `OPENAI_API_KEY`, `RESEND_API_KEY`, and `EMAIL_FROM` in that same environment. Use a sender verified in Resend. Vercel's system environment variables supply the stable production domain. Set `APP_URL` only if you need to override it, or if those variables are disabled. Leave `ALLOW_LOCAL_DB` unset.
+5. Deploy and open the stable production URL in an incognito window. Check manual input, real AI extraction, the public report and its preview image, and email delivery to an address you own.
 6. Run mobile Lighthouse against the actual deployed URL. Required minimums: performance 85, accessibility 90, best practices 90. Record real scores in `DEVLOG.md`.
 
 For another host, set a stable HTTPS origin and use a reverse proxy which replaces `x-real-ip`; then set `TRUST_PROXY=true`. Backend writes fail closed in production if a trustworthy IP or database is missing.

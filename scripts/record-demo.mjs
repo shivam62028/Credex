@@ -30,7 +30,7 @@ await page.getByText('Where the savings come from').scrollIntoViewIfNeeded();
 await pause(2500);
 await page.getByRole('heading', { name: 'Top three full-model options' }).scrollIntoViewIfNeeded();
 await pause(2500);
-await page.getByRole('button', { name: 'Create / copy public link' }).click();
+await page.getByRole('button', { name: 'Copy public link' }).click();
 const link = page.getByRole('link', { name: 'Open report' });
 await link.waitFor();
 await pause();

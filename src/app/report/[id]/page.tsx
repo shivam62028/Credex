@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getReport } from '@/lib/reports';
+import { appUrl } from '@/lib/http';
 import { money } from '@/lib/engine';
 import { Brand, Footer } from '@/components/brand';
 import { ReportView } from '@/components/report-view';
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!report) return { title: 'Report not found' };
   const title = `${money(report.savings)}/month in potential LLM savings`;
   return {
+    metadataBase: new URL(appUrl()),
     title,
     description: `${report.percent.toFixed(1)}% less LLM spend across ${report.results.length} workloads. Explore the transparent cost breakdown.`,
     openGraph: {
@@ -41,7 +43,7 @@ export default async function SharedReport({ params }: Props) {
       </header>
       <main id="main" className="main-wrap public-main">
         <div className="eyebrow">THE METERLINE COST REPORT</div>
-        <h1 className="report-title">A better way to spend.</h1>
+        <h1 className="report-title">Shared cost estimate</h1>
         <p className="muted public-subtitle">
           A transparent snapshot of {report.results.length} LLM workloads. Prices checked{' '}
           {report.priceChecked}.

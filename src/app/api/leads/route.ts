@@ -62,8 +62,8 @@ export async function POST(request: Request) {
         subject: `Your Meterline report: ${money(report.savings)}/month potential savings`,
         text: `Your LLM cost report is ready.\n\nCurrent: ${money(report.current)}/month\nOptimized: ${money(report.optimized)}/month\nAnnual potential savings: ${money(report.annualSavings)}\n\nView your public report: ${url}\n\nEstimates are scenarios, not guarantees. Validate model quality before switching.${extra}\n\nMeterline is a fictional company used for this assignment. You requested this email; no marketing subscription was added.`,
       }),
-    });
-    if (!response.ok) {
+    }).catch(() => null);
+    if (!response?.ok) {
       await query('UPDATE leads SET email_status=$1 WHERE id=$2', ['failed', id]);
       throw new HttpError(
         502,

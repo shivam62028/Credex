@@ -6,16 +6,19 @@ test('manual calculation, persistent form, saved public report and mobile layout
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Big ideas/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Estimate your LLM costs/ })).toBeVisible();
   await page.getByLabel('Requests / month').first().fill('90000');
   await page.reload();
   await expect(page.getByLabel('Requests / month').first()).toHaveValue('90000');
   await page.screenshot({ path: 'docs/screenshots/01-workload-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'Find my savings' }).click();
-  await expect(page.getByRole('heading', { name: 'A better way to spend.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your cost estimate' })).toBeVisible();
   await expect(page.getByText('ANNUAL POTENTIAL SAVINGS')).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download JSON' }).click();
+  expect((await download).suggestedFilename()).toBe('meterline-report.json');
   await page.screenshot({ path: 'docs/screenshots/02-results-desktop.png', fullPage: true });
-  await page.getByRole('button', { name: 'Create / copy public link' }).click();
+  await page.getByRole('button', { name: 'Copy public link' }).click();
   await expect(page.getByRole('link', { name: 'Open report' })).toBeVisible();
   const url = await page.getByRole('link', { name: 'Open report' }).getAttribute('href');
   await page.goto(url!);
@@ -39,13 +42,28 @@ test('manual calculation, persistent form, saved public report and mobile layout
   await page.screenshot({ path: 'docs/screenshots/03-report-mobile.png', fullPage: true });
   expect(pageErrors).toEqual([]);
 });
+test('email form handles missing delivery configuration and keeps the public report accessible', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Find my savings' }).click();
+  await page.getByRole('button', { name: 'Email my report', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Email your report' });
+  await dialog.getByLabel('Email address').fill('reader@example.com');
+  await dialog.getByRole('checkbox').check();
+  await dialog.getByRole('button', { name: 'Send my report' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('Email delivery is not configured');
+  await dialog.getByRole('button', { name: 'Close dialog' }).click();
+  await page.getByRole('button', { name: 'Copy public link' }).click();
+  await expect(page.getByRole('link', { name: 'Open report' })).toBeVisible();
+});
 test('AI can fail gracefully and calculations remain available', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Try an example' }).click();
   await page.getByRole('button', { name: 'Build my workload' }).click();
   await expect(page.getByRole('status')).toContainText('AI intake is not configured');
   await page.getByRole('button', { name: 'Find my savings' }).click();
-  await expect(page.getByRole('heading', { name: 'A better way to spend.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your cost estimate' })).toBeVisible();
 });
 test('AI draft is reviewed before any report is calculated', async ({ page }) => {
   await page.route('**/api/intake', async (route) =>
@@ -75,11 +93,11 @@ test('AI draft is reviewed before any report is calculated', async ({ page }) =>
   await page.goto('/');
   await page.getByRole('button', { name: 'Try an example' }).click();
   await page.getByRole('button', { name: 'Build my workload' }).click();
-  await expect(page.getByText('Draft extracted.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Draft ready.', { exact: false })).toBeVisible();
   await expect(page.getByText('Estimated', { exact: true })).toHaveCount(3);
   await expect(page.getByText('ANNUAL POTENTIAL SAVINGS')).toHaveCount(0);
   await page.getByRole('button', { name: 'Find my savings' }).click();
-  await expect(page.getByText('Your stack is already running lean.')).toBeVisible();
+  await expect(page.getByText('Estimated savings are under $50 a month')).toBeVisible();
 });
 test('editor and results have no serious accessibility violations', async ({ page }) => {
   await page.goto('/');

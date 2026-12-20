@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronRight,
   ExternalLink,
   FileText,
   LoaderCircle,
@@ -13,7 +12,6 @@ import {
   ShieldCheck,
   Sparkles,
   TrendingDown,
-  Zap,
 } from 'lucide-react';
 import { Brand, Footer } from './brand';
 import { PRICE_CHECKED } from '@/lib/catalog';
@@ -26,6 +24,7 @@ import { Methodology } from './methodology';
 import { LeadForm } from './lead-form';
 import { post, type Intent } from '@/lib/client';
 const DRAFT_KEY = 'meterline-draft-v1';
+const EXAMPLE_REPORT = calculateReport(exampleLines());
 type Saved = { id: string; url: string; savings: number; created: string };
 type Modal = 'methodology' | 'how' | 'reports' | 'lead' | null;
 export function Optimizer() {
@@ -85,7 +84,7 @@ export function Optimizer() {
       const extracted = intakeOutputSchema.parse(await post('/api/intake', { description }));
       setLines(extracted.lines);
       setNotes(extracted.notes);
-      setMessage('Draft extracted. Review the highlighted estimates, then calculate your savings.');
+      setMessage('Draft ready. Check the fields marked Estimated before you calculate.');
       setReport(null);
       setShare(null);
       editor.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -98,25 +97,28 @@ export function Optimizer() {
   function calculate(e: FormEvent) {
     e.preventDefault();
     setError('');
+    if (intakeBusy) return;
     const parsed = reportInputSchema.safeParse({ lines });
     if (!parsed.success) {
       setError(parsed.error.issues.map((i) => i.message).join(' '));
       return;
     }
+    setMessage('');
     setReport(calculateReport(parsed.data.lines));
     setShare(null);
     setTimeout(() => results.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
   }
   async function createShare() {
+    if (!report) return null;
     if (share) return share;
     setSharing(true);
     setError('');
     try {
-      const data = await post('/api/reports', { lines });
+      const data = await post('/api/reports', { lines: report.results.map(({ line }) => line) });
       const link = { id: String(data.id), url: String(data.url) };
       setShare(link);
       const history = [
-        { ...link, savings: report?.savings ?? 0, created: new Date().toISOString() },
+        { ...link, savings: report.savings, created: new Date().toISOString() },
         ...saved,
       ].slice(0, 20);
       setSaved(history);
@@ -156,6 +158,7 @@ export function Optimizer() {
         <nav aria-label="Main navigation">
           <button
             className="nav-item active"
+            disabled={sharing || intakeBusy}
             onClick={() => {
               setReport(null);
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -176,8 +179,6 @@ export function Optimizer() {
       </header>
       <main id="main" className="main-wrap">
         <div className="breadcrumb">
-          <span>Workspace</span>
-          <ChevronRight size={12} />
           <span>LLM cost optimizer</span>
           <span className="live-pill">
             <span /> Pricing checked {PRICE_CHECKED}
@@ -186,51 +187,39 @@ export function Optimizer() {
         {!report && (
           <section className="hero">
             <div>
-              <div className="eyebrow">
-                <span className="mini-line" /> YOUR NEXT COST CUT STARTS HERE
-              </div>
               <h1>
-                Big ideas.
-                <br />
-                <span>Smaller AI bills.</span>
-                <span className="title-spark">✳</span>
+                Estimate your <span>LLM costs</span>
               </h1>
               <p>
-                Find the right models for your workload.
-                <br className="desktop-break" /> Keep the quality. Cut the unnecessary spend.
+                Enter your monthly usage to compare models and see how much caching, routing, or
+                batch processing could save.
               </p>
-              <div className="hero-points">
-                <span>
-                  <Check size={14} /> Free to use
-                </span>
-                <span>
-                  <Check size={14} /> No login
-                </span>
-                <span>
-                  <Check size={14} /> Transparent math
-                </span>
-              </div>
+              <button
+                className="button green hero-cta"
+                onClick={() => {
+                  editor.current?.scrollIntoView({ block: 'start' });
+                  editor.current?.focus({ preventScroll: true });
+                }}
+              >
+                Enter your usage <ArrowRight size={16} />
+              </button>
             </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="art-orbit" />
+            <div className="hero-art">
               <div className="art-label">
-                <TrendingDown size={17} /> EFFICIENCY, UNLOCKED
+                <TrendingDown size={17} /> Example estimate
               </div>
-              <div className="art-bars">
-                <div style={{ height: '92%' }} />
-                <div style={{ height: '75%' }} />
-                <div style={{ height: '59%' }} />
-                <div style={{ height: '43%' }} />
-                <div style={{ height: '29%' }} />
-                <div style={{ height: '19%' }} />
-              </div>
-              <div className="art-bottom">
-                <span>YOUR LLM SPEND</span>
-                <span>MORE ROOM TO BUILD ↗</span>
-              </div>
-              <div className="art-badge">
-                <Zap size={24} fill="currentColor" />
-              </div>
+              <h2>Support chat and ticket tagging</h2>
+              <dl className="example-costs">
+                <div>
+                  <dt>Current monthly cost</dt>
+                  <dd>{money(EXAMPLE_REPORT.current)}</dd>
+                </div>
+                <div>
+                  <dt>Estimated monthly cost</dt>
+                  <dd>{money(EXAMPLE_REPORT.optimized)}</dd>
+                </div>
+              </dl>
+              <p>Calculated from the two sample workloads in the editor.</p>
             </div>
           </section>
         )}
@@ -238,14 +227,15 @@ export function Optimizer() {
           <div ref={results} className="results-anchor">
             <div className="section-heading">
               <div>
-                <div className="eyebrow">YOUR OPTIMIZATION REPORT</div>
-                <h1 className="report-title">A better way to spend.</h1>
+                <h1 className="report-title">Your cost estimate</h1>
                 <p className="muted">
-                  {report.results.length} workloads. Six providers. Every dollar accounted for.
+                  {report.results.length} {report.results.length === 1 ? 'workload' : 'workloads'} ·
+                  USD
                 </p>
               </div>
               <button
                 className="button secondary"
+                disabled={sharing}
                 onClick={() => {
                   setReport(null);
                   setError('');
@@ -255,25 +245,32 @@ export function Optimizer() {
                 Edit workloads <ArrowUpRight size={15} />
               </button>
             </div>
-            <ReportView report={report} onShare={shareReport} onLead={openLead} sharing={sharing} />
-            <div className="status-area" aria-live="polite">
-              {message && (
-                <p className="notice">
-                  {message}
-                  {share && (
-                    <a href={share.url}>
-                      {' '}
-                      Open report <ExternalLink size={13} />
-                    </a>
+            <ReportView
+              report={report}
+              onShare={shareReport}
+              onLead={openLead}
+              sharing={sharing}
+              actionStatus={
+                <div className="status-area" aria-live="polite">
+                  {message && (
+                    <p className="notice">
+                      {message}
+                      {share && (
+                        <a href={share.url}>
+                          {' '}
+                          Open report <ExternalLink size={13} />
+                        </a>
+                      )}
+                    </p>
                   )}
-                </p>
-              )}
-              {error && (
-                <p className="error-message" role="alert">
-                  {error}
-                </p>
-              )}
-            </div>
+                  {error && (
+                    <p className="error-message" role="alert">
+                      {error}
+                    </p>
+                  )}
+                </div>
+              }
+            />
           </div>
         ) : (
           <div className="workspace-grid">
@@ -342,7 +339,13 @@ export function Optimizer() {
                 or enter the details yourself
                 <span />
               </div>
-              <form onSubmit={calculate} ref={editor} className="workload-form">
+              <form
+                onSubmit={calculate}
+                ref={editor}
+                className="workload-form"
+                tabIndex={-1}
+                inert={intakeBusy}
+              >
                 <div className="workload-title">
                   <div>
                     <h2>
@@ -395,88 +398,38 @@ export function Optimizer() {
                   <span>
                     <ShieldCheck size={15} /> No email needed to see your results
                   </span>
-                  <button type="submit" className="button green calculate">
+                  <button type="submit" className="button green calculate" disabled={intakeBusy}>
                     Find my savings <ArrowRight size={17} />
                   </button>
                 </div>
               </form>
             </div>
             <aside className="workspace-aside">
-              <div className="promise-card">
-                <div className="promise-top">
-                  <span className="outline-icon">
-                    <TrendingDown size={20} />
-                  </span>
-                  <span>
-                    LESS OVERHEAD.
-                    <br />
-                    MORE HEADROOM.
-                  </span>
-                </div>
-                <h2>
-                  Your smartest
-                  <br />
-                  model choice
-                  <br />
-                  starts here.
-                </h2>
-                <p>
-                  A practical plan for your workload.
-                  <br />
-                  Not another generic pricing table.
-                </p>
-                <div className="promise-chart" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="promise-bottom">
-                  <span>BUILT FOR YOUR STACK</span>
-                  <ArrowUpRight size={20} />
-                </div>
-              </div>
-              <div className="aside-section">
-                <h3>Five ways to find headroom</h3>
-                {[
-                  ['01', 'Right-size your models', 'Match capability to the actual task.'],
-                  ['02', 'Route the easy requests', 'Keep your best model for the hard stuff.'],
-                  ['03', 'Cache repeated context', 'Stop paying full price for the same input.'],
-                  ['04', 'Batch what can wait', 'Turn flexible timing into savings.'],
-                  ['05', 'Commit when it makes sense', 'Explore a separate 20% discount scenario.'],
-                ].map(([n, title, text]) => (
-                  <div className="lever-mini" key={n}>
-                    <span>{n}</span>
-                    <div>
-                      <h4>{title}</h4>
-                      <p>{text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="trust-note">
-                <ShieldCheck size={18} />
-                <p>
-                  <strong>The math is an open book.</strong>
-                  <br />
-                  Published prices. Explicit assumptions. No invented quality guarantees.
-                  <button onClick={() => setModal('methodology')}>
-                    See our methodology <ArrowUpRight size={12} />
-                  </button>
-                </p>
+              <div className="input-guide">
+                <h2>What to pull from your usage dashboard</h2>
+                <dl>
+                  <dt>Requests per month</dt>
+                  <dd>Count API calls. One chat can make several calls.</dd>
+                  <dt>Tokens per request</dt>
+                  <dd>
+                    Divide monthly input and output tokens by the number of API calls. Keep the two
+                    averages separate.
+                  </dd>
+                  <dt>Repeated input and batch eligibility</dt>
+                  <dd>
+                    Estimate how much of each prompt repeats exactly and how many requests can
+                    finish later.
+                  </dd>
+                </dl>
+                <button className="text-button" onClick={() => setModal('methodology')}>
+                  Pricing sources and assumptions <ArrowUpRight size={14} />
+                </button>
               </div>
             </aside>
           </div>
         )}
         <section className="providers-strip" aria-label="Supported providers">
-          <span>
-            ONE WORKLOAD.
-            <br />A WIDER VIEW.
-          </span>
+          <span>Providers compared</span>
           <div>
             <b className="openai-logo">◉ OpenAI</b>
             <b>ANTHROPIC</b>
@@ -502,10 +455,10 @@ export function Optimizer() {
                 : modal === 'reports'
                   ? 'Your saved reports'
                   : intent === 'alerts'
-                    ? 'Stay in the loop'
+                    ? 'Price alert signup'
                     : intent === 'call'
-                      ? 'Explore your next step'
-                      : 'Keep your report close'
+                      ? 'Request a call'
+                      : 'Email your report'
           }
           close={() => setModal(null)}
         >
@@ -548,7 +501,7 @@ export function Optimizer() {
               ) : (
                 <div className="empty-state">
                   <FileText size={35} />
-                  <h3>A fresh start.</h3>
+                  <h3>No saved reports yet</h3>
                   <p>
                     Calculate savings, then create a share link.
                     <br />

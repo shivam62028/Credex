@@ -36,7 +36,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </span>
       </div>
       <div style={{ display: 'flex', marginTop: 72, fontSize: 22, color: '#d0dfcf' }}>
-        BIG IDEAS. SMALLER AI BILLS.
+        POTENTIAL MONTHLY SAVINGS
       </div>
       <div
         style={{

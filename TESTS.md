@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm ci` first, then `npm test`. The unit suite contains 37 tests across six files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
+Run `npm ci` first, then `npm test`. The unit suite contains 38 tests across six files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
 
 ## `tests/engine.test.ts` — 13 tests
 
@@ -47,11 +47,12 @@ Provider HTTP is mocked. These test the boundary, not the model's understanding 
 2. A saved snapshot can be read back, with custom names and embedded email/company strings removed.
 3. Malformed and nonexistent public URLs return no report.
 
-## `tests/http.test.ts` — 3 tests
+## `tests/http.test.ts` — 4 tests
 
 1. Cross-origin writes and unsupported content types are rejected.
 2. Streamed bodies are capped even when `Content-Length` is absent.
 3. Malformed JSON produces a client error.
+4. Vercel's stable production domain is used unless the project specifies an explicit origin.
 
 ## `tests/endpoints.test.ts` — 3 tests
 
@@ -61,16 +62,17 @@ Provider HTTP is mocked. These test the boundary, not the model's understanding 
 
 External provider HTTP is mocked. No real API key or email account is used.
 
-## `tests/e2e/app.spec.ts` — 4 browser tests
+## `tests/e2e/app.spec.ts` — 5 browser tests
 
 Install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`.
 
 - Manual input, browser reload persistence, a computed report, durable public link, server-rendered card tags, a real generated PNG response, and mobile overflow.
+- JSON export and the email form, including usable report sharing when email delivery is unconfigured.
 - AI-off fallback that leaves the calculator usable.
 - Mocked AI extraction appears as a reviewable form with estimates marked; calculation does not run until requested.
 - Axe checks of the editor and results against WCAG A/AA rules. These complement, rather than replace, keyboard and visual review.
 
-Screenshots are written to `docs/screenshots/`. Trace files are retained on failure. CI runs lint, type checking, unit tests, build, and Chromium checks on pushes to `main` and pull requests.
+Browser tests start an isolated server on port 3100 with a temporary SQLite database. They do not use live provider keys or write to the preview's database. Screenshots are written to `docs/screenshots/`. Trace files are retained on failure. CI runs lint, type checking, unit tests, build, and Chromium checks on pushes to `main` and pull requests.
 
 For a local production smoke test, build first, then run with `E2E_PRODUCTION=true`. In PowerShell: `$env:E2E_PRODUCTION='true'` followed by `npm run test:e2e`. The test server allows local SQLite only for this run. Do not use that override on a public serverless deployment.
 

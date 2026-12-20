@@ -10,8 +10,11 @@ export class HttpError extends Error {
   }
 }
 export function appUrl() {
+  const vercelDomain = process.env.VERCEL && process.env.VERCEL_PROJECT_PRODUCTION_URL;
   const value =
-    process.env.APP_URL || (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:3000');
+    process.env.APP_URL ||
+    (vercelDomain && `https://${vercelDomain}`) ||
+    (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:3000');
   if (!value) throw new HttpError(503, 'Set APP_URL before publishing reports.');
   const url = new URL(value);
   if (

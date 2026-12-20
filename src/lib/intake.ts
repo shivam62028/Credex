@@ -15,6 +15,7 @@ export async function extractWorkloads(description: string) {
     signal: AbortSignal.timeout(20000),
     body: JSON.stringify({
       model: 'gpt-6-luna',
+      reasoning: { effort: 'none' },
       instructions: INTAKE_PROMPT,
       input: description,
       max_output_tokens: 2400,
