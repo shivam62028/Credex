@@ -70,7 +70,14 @@ export async function POST(request: Request) {
             messageId: `<report-${id}@meterline.local>`,
           })
           .then((result) => ({ ok: result.accepted.length > 0 }))
-          .catch(() => null)
+          .catch((error: { code?: string; responseCode?: number; command?: string }) => {
+            console.error('Gmail delivery failed', {
+              code: error.code,
+              responseCode: error.responseCode,
+              command: error.command,
+            });
+            return null;
+          })
       : await fetch('https://api.resend.com/emails', {
           method: 'POST',
           signal: AbortSignal.timeout(10000),
