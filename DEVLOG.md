@@ -29,3 +29,7 @@ No paid API call has been made. No real email has been sent; provider delivery i
 - Public demo video: [download the recorded walkthrough](https://raw.githubusercontent.com/shivam62028/Credex/main/docs/demo/meterline-demo.webm).
 
 Do not label the project submission-ready while these items or the real customer conversations are missing.
+
+## 2026-12-20 — feedback and usage import
+
+The candidate reported one conversation with an intern at a startup. The person wanted less repeated expense entry and a clearer explanation of input tokens. The exact date and words were not recorded, so USER_INTERVIEWS.md uses a paraphrase and says what is missing. I added an in-browser CSV import for monthly request and token totals and a live input-token calculation beside the editor fields. A direct provider connection would need separate credentials, provider-specific data mapping, and ongoing consent; this change does not claim to provide that.

@@ -1,6 +1,6 @@
 # Customer conversations
 
-**Status: not conducted. This file is an interview guide and note template, not interview evidence.** The assignment requires three real conversations with people who pay for LLM APIs, 150–300 words each, including at least three genuine direct quotes. The candidate must replace the sections below with real notes and obtain permission to identify people or use initials. AI has not contacted anyone or invented responses.
+**Status: one conversation reported by the candidate; two still outstanding.** See [USER_INTERVIEWS.md](USER_INTERVIEWS.md) for the available notes. The person's date, exact wording, and responsibility for an LLM bill were not recorded. The assignment asks for three conversations with people who pay for LLM APIs and three direct quotes from each. Those requirements are not yet met. AI has not contacted anyone or invented responses.
 
 ## Questions to ask in 10–15 minutes
 
@@ -14,19 +14,17 @@
 
 Avoid leading with “Would you use this?” Ask for an actual past decision and the process around it. Don't request API keys or confidential customer data.
 
-## Conversation 1 — pending
+## Conversation 1 — startup intern
 
-- Date / duration: pending.
-- Name or initials (with permission): pending.
-- Role / company stage: pending.
-- Approximate monthly LLM spend: pending.
-- Direct quote 1: not collected.
-- Direct quote 2: not collected.
-- Direct quote 3: not collected.
-- Most surprising observation: not collected.
-- Product change and why: not decided.
+- Date / duration: not recorded.
+- Name or initials (with permission): not recorded.
+- Role / company stage: intern at a startup.
+- Approximate monthly LLM spend: not recorded.
+- Direct quotes: not recorded; the feedback in USER_INTERVIEWS.md is paraphrased.
+- Most useful observation: repeated manual entry makes the calculator less practical.
+- Product change: added monthly usage CSV import and explained the input-token calculation in the editor.
 
-Replace this checklist with 150–300 words of real notes after the conversation. Do not turn likely responses into quotes.
+See the fuller notes in USER_INTERVIEWS.md. Do not turn the paraphrase into a quote.
 
 ## Conversation 2 — pending
 

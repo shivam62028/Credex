@@ -30,6 +30,8 @@ npm run dev
 
 On PowerShell, use `Copy-Item .env.example .env.local` instead of `cp` if preferred. Open <http://localhost:3000>. The two initial workloads are editable examples, not your real usage. Drafts persist in local storage; clearing site data removes them.
 
+You can also import a monthly usage CSV. Download [the example](public/usage-example.csv) and replace its rows with your own model IDs, request counts, and total input/output tokens. The import runs in the browser and converts monthly totals to per-request averages for review. It does not connect to a provider account or track future bills automatically. The editor shows the arithmetic behind monthly input tokens.
+
 With no API keys, the manual calculator, report breakdown, JSON download, and local public reports work. AI intake and email show a clear configuration message. There is no simulated AI response or pretend email delivery.
 
 ## Configuration

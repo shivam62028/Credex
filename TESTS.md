@@ -1,6 +1,8 @@
 # Tests
 
-Run `npm ci` first, then `npm test`. The unit suite contains 38 tests across six files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
+Run `npm ci` first, then `npm test`. The unit suite contains 40 tests across seven files. It does not use a paid key or send email. SQLite tests use an isolated temporary database.
+
+`tests/usage-import.test.ts` checks that imported monthly token totals become the intended per-request averages and that unsupported models or invalid averages are rejected.
 
 ## `tests/engine.test.ts` — 13 tests
 
@@ -62,11 +64,12 @@ Provider HTTP is mocked. These test the boundary, not the model's understanding 
 
 External provider HTTP is mocked. No real API key or email account is used.
 
-## `tests/e2e/app.spec.ts` — 5 browser tests
+## `tests/e2e/app.spec.ts` — 6 browser tests
 
 Install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`.
 
 - Manual input, browser reload persistence, a computed report, durable public link, server-rendered card tags, a real generated PNG response, and mobile overflow.
+- Monthly usage CSV import, per-request token averages, and calculation from imported data.
 - JSON export and the email form, including usable report sharing when email delivery is unconfigured.
 - AI-off fallback that leaves the calculator usable.
 - Mocked AI extraction appears as a reviewable form with estimates marked; calculation does not run until requested.

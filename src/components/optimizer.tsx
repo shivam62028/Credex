@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Check,
   ExternalLink,
+  FileUp,
   FileText,
   LoaderCircle,
   LockKeyhole,
@@ -22,6 +23,7 @@ import { ModalFrame } from './modal-frame';
 import { Methodology } from './methodology';
 import { LeadForm } from './lead-form';
 import { post, type Intent } from '@/lib/client';
+import { importUsageCsv } from '@/lib/usage-import';
 const DRAFT_KEY = 'meterline-draft-v1';
 const EXAMPLE_REPORT = calculateReport(exampleLines());
 type Saved = { id: string; url: string; savings: number; created: string };
@@ -91,6 +93,26 @@ export function Optimizer() {
       setMessage(e instanceof Error ? e.message : 'AI is unavailable. Please use the manual form.');
     } finally {
       setIntakeBusy(false);
+    }
+  }
+  async function importUsage(file: File | undefined) {
+    if (!file) return;
+    setError('');
+    setMessage('');
+    try {
+      if (file.size > 50_000) throw new Error('Choose a CSV under 50 KB.');
+      const imported = importUsageCsv(await file.text());
+      setLines(imported);
+      setReport(null);
+      setShare(null);
+      setNotes(
+        'Imported monthly totals. Check each model, task, and discount assumption before calculating.',
+      );
+      setMessage(
+        `Imported ${imported.length} ${imported.length === 1 ? 'workload' : 'workloads'}.`,
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not read that CSV.');
     }
   }
   function calculate(e: FormEvent) {
@@ -320,6 +342,33 @@ export function Optimizer() {
                     {message}
                   </p>
                 )}
+              </section>
+              <section className="panel usage-import">
+                <div>
+                  <h2>Have monthly usage totals?</h2>
+                  <p>
+                    Import a CSV instead of typing every count. It stays in your browser until you
+                    choose to share a report.
+                  </p>
+                </div>
+                <label className="button secondary small import-button">
+                  <FileUp size={15} /> Import CSV
+                  <input
+                    type="file"
+                    accept=".csv,text/csv"
+                    onChange={(e) => {
+                      void importUsage(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                <p className="field-hint">
+                  Columns: <code>model,requests,input_tokens,output_tokens</code>. Use monthly
+                  totals and a model name from the catalogue.{' '}
+                  <a href="/usage-example.csv" download>
+                    Example CSV
+                  </a>
+                </p>
               </section>
               <form
                 onSubmit={calculate}

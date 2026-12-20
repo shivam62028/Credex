@@ -1,5 +1,21 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+test('monthly usage import fills token averages and can be calculated', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Import CSV').setInputFiles({
+    name: 'usage.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      'model,requests,input_tokens,output_tokens\ngpt-6.3-astra,10000,15000000,3000000',
+    ),
+  });
+  await expect(page.getByLabel('Requests / month')).toHaveValue('10000');
+  await expect(page.getByLabel('Avg. input tokens')).toHaveValue('1500');
+  await expect(page.getByText('Monthly input:')).toContainText('15,000,000 tokens');
+  await page.getByRole('button', { name: 'Find my savings' }).click();
+  await expect(page.getByRole('heading', { name: 'Your cost estimate' })).toBeVisible();
+});
 test('manual calculation, persistent form, saved public report and mobile layout', async ({
   page,
 }) => {

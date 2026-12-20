@@ -122,6 +122,13 @@ export function WorkloadCard({
               />
             </label>
           </div>
+          <p className="token-summary">
+            Monthly input:{' '}
+            <b>{(line.requests * line.inputTokens).toLocaleString('en-US')} tokens</b> (
+            {line.requests.toLocaleString('en-US')} requests ×{' '}
+            {line.inputTokens.toLocaleString('en-US')} each). Input tokens include the system
+            prompt, user text, and any context sent with each call.
+          </p>
           <div className="field-grid two">
             <label>
               {label('task', 'What’s the task?')}
