@@ -22,7 +22,8 @@ export async function POST(request: Request) {
       throw new HttpError(429, 'Today’s AI budget has been reached. Please use the manual form.');
     try {
       return Response.json(await extractWorkloads(description));
-    } catch {
+    } catch (error) {
+      console.error('AI intake failed', error instanceof Error ? error.message : 'Unknown error');
       throw new HttpError(
         502,
         'AI could not reliably extract this workload. Your existing lines are safe. Please use the manual form below.',

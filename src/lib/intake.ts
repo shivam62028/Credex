@@ -30,7 +30,18 @@ export async function extractWorkloads(description: string) {
       },
     }),
   });
-  if (!response.ok) throw new Error('Intake provider rejected request');
+  if (!response.ok) {
+    const failure = (await response.json().catch(() => null)) as {
+      error?: { code?: string; type?: string; param?: string };
+    } | null;
+    console.error('AI provider rejected intake', {
+      status: response.status,
+      code: failure?.error?.code,
+      type: failure?.error?.type,
+      param: failure?.error?.param,
+    });
+    throw new Error('Intake provider rejected request');
+  }
   const data = (await response.json()) as {
     status?: string;
     output?: { content?: { type: string; text?: string }[] }[];
